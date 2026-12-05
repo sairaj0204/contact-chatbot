@@ -1,9 +1,6 @@
 import { NextResponse } from "next/server";
 import { askGroq } from "@/lib/groq";
-
-// Customize this later with company details, FAQs, or tone guidelines
-const COMPANY_SYSTEM_PROMPT =
-  "You are a helpful, concise AI assistant on our company's contact page. Answer visitor inquiries clearly and professionally.";
+import { COMPANY_CONTEXT } from "@/lib/company-context";
 
 export async function POST(request) {
   try {
@@ -17,7 +14,7 @@ export async function POST(request) {
       );
     }
 
-    const reply = await askGroq(prompt.trim(), COMPANY_SYSTEM_PROMPT);
+    const reply = await askGroq(prompt.trim(), COMPANY_CONTEXT);
 
     return NextResponse.json({ reply }, { status: 200 });
   } catch (error) {
